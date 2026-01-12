@@ -1,0 +1,533 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #faf8f5 0%, #f0ede8 100%);
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 24px;
+  color: #666;
+  font-weight: 500;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(139, 195, 74, 0.15);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+}
+
+.logo {
+  height: 100px;
+  width: auto;
+  object-fit: contain;
+}
+
+.headerActions {
+  display: flex;
+  gap: 12px;
+}
+
+.botaoVoltar,
+.botaoLogout {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.botaoVoltar {
+  background: #8bc34a;
+  color: white;
+}
+
+.botaoVoltar:hover {
+  background: #7cb342;
+  transform: translateY(-2px);
+}
+
+.botaoLogout {
+  background: #f44336;
+  color: white;
+}
+
+.botaoLogout:hover {
+  background: #e53935;
+  transform: translateY(-2px);
+}
+
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  width: 100%;
+}
+
+.tituloContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.titulo {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.botaoAdicionar {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #8bc34a 0%, #7cb342 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(139, 195, 74, 0.3);
+}
+
+.botaoAdicionar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(139, 195, 74, 0.4);
+}
+
+.form {
+  background: white;
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  margin-bottom: 32px;
+}
+
+.formTitulo {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 24px;
+}
+
+.inputGroup {
+  margin-bottom: 20px;
+}
+
+.inputGroup label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+}
+
+.inputGroup input[type="text"],
+.inputGroup input[type="number"] {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.inputGroup input:focus {
+  outline: none;
+  border-color: #8bc34a;
+}
+
+.inputGroup input[type="checkbox"] {
+  margin-right: 8px;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.formActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.botaoSalvar {
+  padding: 12px 24px;
+  background: #8bc34a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.botaoSalvar:hover {
+  background: #7cb342;
+  transform: translateY(-2px);
+}
+
+.botaoCancelar {
+  padding: 12px 24px;
+  background: #f5f5f5;
+  color: #333;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.botaoCancelar:hover {
+  background: #e0e0e0;
+}
+
+.listaProdutos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.emptyMessage {
+  text-align: center;
+  padding: 48px;
+  color: #666;
+  font-size: 18px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.produtoItem {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.produtoItemIndisponivel {
+  opacity: 0.7;
+  background: #f5f5f5;
+}
+
+.produtoInfo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.produtoNomeContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.produtoNome {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.produtoPreco {
+  font-size: 18px;
+  font-weight: 700;
+  color: #8bc34a;
+}
+
+.badgeDisponivel,
+.badgeIndisponivel {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badgeDisponivel {
+  background: #4caf50;
+  color: white;
+}
+
+.badgeIndisponivel {
+  background: #f44336;
+  color: white;
+}
+
+.produtoActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.botaoToggle,
+.botaoEditar,
+.botaoExcluir {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.botaoToggle {
+  background: #ff9800;
+  color: white;
+}
+
+.botaoToggle:hover {
+  background: #f57c00;
+  transform: translateY(-2px);
+}
+
+.botaoEditar {
+  background: #2196f3;
+  color: white;
+}
+
+.botaoEditar:hover {
+  background: #1976d2;
+  transform: translateY(-2px);
+}
+
+.botaoExcluir {
+  background: #f44336;
+  color: white;
+}
+
+.botaoExcluir:hover {
+  background: #e53935;
+  transform: translateY(-2px);
+}
+
+/* ===== MODAIS ===== */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modalContent {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.3s ease;
+  position: relative;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.modalTitulo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.modalClose {
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: #999;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.modalClose:hover {
+  background: #f5f5f5;
+  color: #333;
+}
+
+.modalForm {
+  padding: 24px;
+}
+
+.modalBody {
+  padding: 24px;
+}
+
+.modalBody p {
+  margin: 12px 0;
+  color: #666;
+  font-size: 16px;
+}
+
+.produtoNomeModal {
+  font-size: 20px !important;
+  color: #1a1a1a !important;
+  margin: 16px 0 !important;
+}
+
+.produtoPrecoModal {
+  font-size: 18px !important;
+  color: #8bc34a !important;
+  font-weight: 700 !important;
+  margin: 8px 0 16px 0 !important;
+}
+
+.warningText {
+  color: #f44336 !important;
+  font-weight: 600 !important;
+  margin-top: 16px !important;
+}
+
+.modalActions {
+  display: flex;
+  gap: 12px;
+  padding: 24px;
+  border-top: 1px solid #e0e0e0;
+  justify-content: flex-end;
+}
+
+.botaoExcluirModal {
+  padding: 12px 24px;
+  background: #f44336;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.botaoExcluirModal:hover {
+  background: #e53935;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(244, 67, 54, 0.3);
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .headerActions {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .tituloContainer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .produtoItem {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .produtoActions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .botaoToggle,
+  .botaoEditar,
+  .botaoExcluir {
+    flex: 1;
+  }
+
+  .modalContent {
+    max-width: 100%;
+    margin: 10px;
+    max-height: 95vh;
+  }
+
+  .modalHeader,
+  .modalForm,
+  .modalBody,
+  .modalActions {
+    padding: 20px;
+  }
+
+  .modalTitulo {
+    font-size: 20px;
+  }
+
+  .modalActions {
+    flex-direction: column;
+  }
+
+  .modalActions button {
+    width: 100%;
+  }
+}
+
