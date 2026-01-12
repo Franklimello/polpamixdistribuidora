@@ -53,8 +53,8 @@ function Login() {
   }
 
   return (
-    <div className={styles.container}>
-      <div className={styles.loginBox}>
+    <div className={styles.container} translate="no">
+      <div className={styles.loginBox} translate="no">
         <img src={logo} alt="POLPA Mix DISTRIBUIÇÃO" className={styles.logo} />
         <h1 className={styles.titulo}>Painel Administrativo</h1>
         

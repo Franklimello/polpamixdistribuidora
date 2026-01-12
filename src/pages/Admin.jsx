@@ -153,7 +153,7 @@ function Admin() {
   }
 
   return (
-    <div className={styles.container}>
+    <div className={styles.container} translate="no">
       <ToastContainer />
       <header className={styles.header}>
         <img src={logo} alt="POLPA Mix DISTRIBUIÇÃO" className={styles.logo} />

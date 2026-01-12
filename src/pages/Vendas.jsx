@@ -93,7 +93,9 @@ function Vendas() {
   const [produtos, setProdutos] = useState([])
   const [carrinho, setCarrinho] = useState({})
   const [loading, setLoading] = useState(true)
+  const [isScrolled, setIsScrolled] = useState(false)
   const quantidadeInputRefs = useRef({})
+  const mainRef = useRef(null)
   const { showToast, ToastContainer } = useToast()
 
   useEffect(() => {
@@ -118,6 +120,18 @@ function Vendas() {
 
     carregarProdutos()
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Detectar scroll para diminuir o header
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY || document.documentElement.scrollTop
+      // Diminui o header quando o scroll passar de 200px (aproximadamente quando chega nos produtos)
+      setIsScrolled(scrollPosition > 200)
+    }
+
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   // Remove produtos indisponíveis do carrinho quando os produtos são carregados
@@ -244,7 +258,16 @@ function Vendas() {
     const mensagem = formatarMensagemWhatsApp()
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${mensagem}`
     console.log('URL WhatsApp:', url)
-    window.open(url, '_blank')
+    
+    // Cria um link temporário e clica nele para evitar bloqueios
+    // Esta é a forma mais confiável de abrir links externos
+    const link = document.createElement('a')
+    link.href = url
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
   }
 
   const temProdutos = Object.entries(carrinho).some(([, quantidade]) => {
@@ -263,7 +286,7 @@ function Vendas() {
   return (
     <div className={styles.container} translate="no">
       <ToastContainer />
-      <header className={styles.header}>
+      <header className={`${styles.header} ${isScrolled ? styles.headerScrolled : ''}`}>
         <img src={logo} alt="POLPA Mix DISTRIBUIÇÃO" className={styles.logo} />
       </header>
       
@@ -271,7 +294,7 @@ function Vendas() {
         <img src={hero} alt="Hero" className={styles.heroImage} />
       </div>
       
-      <main className={styles.main}>
+      <main className={styles.main} ref={mainRef}>
         <div className={styles.listaProdutos}>
           {produtos.length === 0 ? (
             <div className={styles.emptyMessage}>
